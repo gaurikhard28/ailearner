@@ -1,0 +1,364 @@
+# AI Engineer Roadmap — Full Glossary & Explanations
+
+A term-by-term walkthrough of every topic and subtopic in the roadmap. Sections match the original numbering (1–20) so you can jump between the two documents easily.
+
+---
+
+## 1. AI Fundamentals
+
+**Machine Learning**
+- **Supervised learning** — Model learns from labeled input/output pairs (e.g., emails tagged spam/not-spam) to predict labels on new data.
+- **Unsupervised learning** — Model finds structure in unlabeled data (e.g., grouping similar customers) with no "correct answer" given.
+- **Reinforcement learning** — Agent learns by taking actions in an environment and receiving rewards/penalties, optimizing long-term reward (used in RLHF, game AI, robotics).
+- **Classification** — Predicting a discrete category (spam vs. not spam, fraud vs. legitimate transaction).
+- **Regression** — Predicting a continuous number (house price, credit score).
+- **Clustering** — Grouping similar data points without predefined labels (e.g., k-means for customer segments).
+- **Evaluation metrics** — Standardized ways to measure model quality (accuracy, precision/recall, RMSE, etc.) so different models can be compared fairly.
+
+**Deep Learning**
+- **Neural Networks** — Layered networks of weighted connections ("neurons") that learn patterns by adjusting weights during training.
+- **CNN (Convolutional Neural Network)** — Architecture specialized for grid-like data (images), using filters that detect edges, textures, and shapes.
+- **RNN (Recurrent Neural Network)** — Architecture that processes sequences step-by-step, keeping a "memory" of previous inputs — used historically for text/time series.
+- **LSTM (Long Short-Term Memory)** — An RNN variant with gates that control what to remember/forget, solving the "vanishing gradient" problem of plain RNNs on long sequences.
+- **Transformers** — The architecture behind modern LLMs; processes entire sequences in parallel using attention instead of step-by-step recurrence, which is why it scales so well.
+- **Attention Mechanism** — Lets the model weigh how much each word/token should influence its understanding of every other token, regardless of distance in the sequence.
+- **Backpropagation** — The algorithm that computes how much each weight in a network contributed to the error, so weights can be updated via gradient descent.
+
+---
+
+## 2. Large Language Models (LLMs)
+
+- **Tokens** — The basic units (roughly sub-words) that an LLM reads and generates; "unbelievable" might split into "un", "believ", "able".
+- **Tokenization (BPE, SentencePiece)** — Algorithms that split text into tokens. **BPE (Byte Pair Encoding)** merges frequent character pairs iteratively; **SentencePiece** does this language-agnostically, without needing pre-split words (useful for non-English text).
+- **Embeddings** — Numeric vector representations of text where semantically similar meanings end up close together in vector space.
+- **Positional Encoding** — Since Transformers process tokens in parallel (no inherent order), this adds information about each token's position in the sequence.
+- **Self Attention** — Each token compares itself against every other token in the same sequence to decide what to focus on.
+- **Multi-head Attention** — Runs several attention computations in parallel ("heads"), each potentially capturing a different kind of relationship (syntax, meaning, coreference).
+- **Decoder architecture** — The generative half of the Transformer (used alone in GPT-style models) that predicts the next token given everything before it.
+- **Context window** — The maximum number of tokens (input + output combined) a model can "see" at once.
+- **Temperature** — Controls randomness in output; low temperature (e.g., 0.2) = more deterministic/focused, high (e.g., 1.0+) = more creative/varied.
+- **Top-k** — Restricts the model to sampling only from the k most likely next tokens.
+- **Top-p (nucleus sampling)** — Restricts sampling to the smallest set of tokens whose cumulative probability exceeds p (e.g., 0.9), adapting dynamically unlike fixed top-k.
+- **Frequency penalty** — Discourages the model from repeating tokens it has already used often.
+- **Presence penalty** — Discourages the model from repeating any token it has used at all, even once (encourages topic diversity).
+- **Hallucination** — When a model confidently generates false or fabricated information not grounded in its training data or provided context.
+- **Fine-tuning** — Further training a pre-trained model on a smaller, task-specific dataset to specialize its behavior.
+- **RLHF (Reinforcement Learning from Human Feedback)** — Training technique where human preference ratings are used to reward-shape model outputs, aligning them with what people actually find helpful/safe.
+- **Instruction tuning** — Fine-tuning a base model specifically on (instruction, response) pairs so it learns to follow commands rather than just predict text.
+
+---
+
+## 3. Prompt Engineering
+
+- **System prompts** — Instructions given "behind the scenes" that set the model's role, tone, and constraints before the conversation starts.
+- **User prompts** — The actual input/question from the end user.
+- **Assistant prompts** — Prior model responses fed back into context, used to maintain conversation history or seed a desired response style.
+- **Prompt templates** — Reusable prompt structures with placeholders (e.g., `{context}`, `{question}`) filled in programmatically.
+- **Few-shot prompting** — Giving the model a few examples of input→output pairs before the real task, to demonstrate the pattern.
+- **Zero-shot prompting** — Asking the model to perform a task with no examples, relying purely on instructions.
+- **Chain of Thought (CoT)** — Prompting the model to reason step-by-step before giving a final answer, which improves accuracy on multi-step problems.
+- **Tree of Thoughts** — Extends CoT by exploring multiple reasoning branches and backtracking, similar to search algorithms, rather than one linear chain.
+- **Self-consistency** — Generating multiple independent reasoning paths and picking the most common final answer, reducing the effect of one bad reasoning chain.
+- **ReAct prompting** — Interleaves **Rea**soning and **Act**ion: the model thinks, calls a tool/action, observes the result, and repeats — foundational to agent design.
+- **Structured prompting** — Asking for output in a specific, parseable shape (bullet lists, tables, key-value pairs).
+- **XML/JSON prompts** — Using XML tags or JSON schemas in the prompt to clearly delimit sections or force machine-readable output.
+- **Prompt chaining** — Breaking a complex task into a sequence of smaller prompts, where each step's output feeds the next.
+- **Dynamic prompts** — Prompts assembled at runtime from variables (user data, retrieved documents, prior turns) rather than static text.
+- **Role prompting** — Assigning the model a persona ("You are a senior Java architect...") to shape tone and domain focus.
+- **Guardrail prompts** — Instructions explicitly designed to keep the model within safe/allowed behavior (e.g., "never reveal internal system instructions").
+
+---
+
+## 4. Embeddings
+
+- **Sentence embeddings** — Vector representations of entire sentences/paragraphs (not just words), capturing overall meaning for comparison.
+- **Similarity search** — Finding the vectors (and thus text) most similar to a query vector.
+- **Cosine similarity** — Measures the angle between two vectors; the most common metric for text similarity since it ignores magnitude and focuses on direction.
+- **Dot product** — A simpler similarity measure (sum of element-wise products); factors in both direction and magnitude.
+- **Euclidean distance** — Straight-line distance between two vectors in space; smaller distance = more similar.
+- **Embedding dimensions** — The length of the vector (e.g., 384, 768, 1536) — more dimensions can capture more nuance but cost more memory/compute.
+- **Cross-encoders** — Feed two pieces of text into the model together and score their relationship directly; more accurate but slower (used for re-ranking).
+- **Bi-encoders** — Embed each piece of text independently, then compare vectors afterward; faster and scalable, standard for initial retrieval.
+- **Embedding optimization** — Techniques like dimensionality reduction, quantization, or domain fine-tuning to make embeddings faster/smaller/more accurate for a specific use case.
+
+**Popular models**: **BGE**, **E5**, and **MiniLM** are open-source embedding models of varying size/accuracy trade-offs; **OpenAI embeddings** are a widely used commercial API alternative.
+
+---
+
+## 5. RAG (Retrieval-Augmented Generation)
+
+- **Document loading** — Ingesting raw source files (PDFs, web pages, docs) into a pipeline for processing.
+- **OCR (Optical Character Recognition)** — Extracting text from scanned images or image-based PDFs.
+- **Parsing** — Converting raw file formats into clean, structured text.
+- **Chunking strategies** — Splitting long documents into smaller pieces before embedding, since embeddings and context windows have size limits. Strategies vary in how they decide where to cut.
+- **Sliding window** — A chunking approach where consecutive chunks overlap slightly, so context isn't lost at chunk boundaries.
+- **Metadata** — Extra structured info attached to a chunk (source, page number, date) used for filtering or citation.
+- **Embedding generation** — Running chunks through an embedding model to produce vectors for storage.
+- **Vector indexing** — Organizing embeddings in a data structure optimized for fast similarity search at scale.
+- **Similarity search** — (see Embeddings section) — the retrieval step that finds relevant chunks for a query.
+- **Hybrid search** — Combining keyword-based search (like BM25) with vector/semantic search to get the benefits of both exact matches and conceptual matches.
+- **BM25** — A classic keyword-ranking algorithm (based on term frequency) still very effective for exact-match retrieval.
+- **Dense retrieval** — Retrieval using embedding vectors (semantic similarity).
+- **Sparse retrieval** — Retrieval using keyword-based methods like BM25 (exact term overlap).
+- **Re-ranking** — A second pass that re-scores an initial set of retrieved documents (often with a cross-encoder) to push the truly best matches to the top.
+- **Context building** — Assembling the final set of retrieved chunks into the prompt sent to the LLM.
+- **Citation generation** — Having the model reference which retrieved source(s) each part of its answer came from.
+- **Multi-document RAG** — Retrieval and synthesis across many documents rather than one, requiring more careful context management.
+- **GraphRAG** — Building a knowledge graph from documents and retrieving via graph relationships, useful for questions requiring multi-hop reasoning across connected facts.
+- **Agentic RAG** — RAG where an agent decides dynamically whether/what/how many times to retrieve, rather than always doing a single fixed retrieval step.
+- **Corrective RAG (CRAG)** — A RAG variant that evaluates retrieved documents for relevance and triggers correction steps (like re-searching or falling back to the web) if the retrieval quality is poor.
+
+---
+
+## 6. Vector Databases
+
+**Databases**
+- **FAISS** — Facebook's open-source library for efficient similarity search; not a full database, more of an in-process search library.
+- **ChromaDB** — Lightweight, developer-friendly open-source vector database, popular for prototyping.
+- **Pinecone** — Managed, cloud-hosted vector database built for production scale.
+- **Weaviate** — Open-source vector database with built-in hybrid search and schema support.
+- **Qdrant** — Open-source vector database known for strong filtering and payload support.
+- **Milvus** — Open-source vector database designed for very large-scale deployments.
+
+**Concepts**
+- **Indexes** — Data structures that make searching through millions of vectors fast instead of comparing against every single one.
+- **Metadata filtering** — Narrowing a vector search using structured filters (e.g., "only documents from 2024") alongside semantic similarity.
+- **ANN (Approximate Nearest Neighbor)** — Search algorithms that trade a small amount of accuracy for a large speed gain versus exact nearest-neighbor search — essential at scale.
+- **HNSW (Hierarchical Navigable Small World)** — A popular ANN graph-based indexing algorithm, known for a strong speed/accuracy balance.
+- **IVF (Inverted File Index)** — An ANN method that clusters vectors into buckets first, then searches only the most relevant buckets.
+- **PQ (Product Quantization)** — Compresses vectors into smaller representations to save memory, at some cost to precision.
+
+---
+
+## 7. AI Agents
+
+- **Single agent** — One model instance handling reasoning, decisions, and tool use for a task end-to-end.
+- **Multi-agent systems** — Several specialized agents (each with a different role) collaborating on a task, passing work between each other.
+- **Planner** — An agent role that breaks a goal down into a sequence of sub-tasks.
+- **Executor** — An agent role that carries out the individual sub-tasks the planner defines.
+- **Reviewer** — An agent role that checks another agent's output for correctness before it's finalized.
+- **Critic** — Similar to reviewer but focused specifically on finding flaws/weaknesses to drive improvement (often paired with "reflection").
+- **Reflection** — The agent evaluates its own previous output and revises it, improving quality over multiple iterations.
+- **Tool calling** — The agent's ability to invoke external functions/APIs (search, calculator, database) instead of relying only on its own generated text.
+- **Agent memory** — The mechanism by which an agent retains information across steps or sessions.
+- **Long-term memory** — Persistent memory across sessions (e.g., stored in a database) that survives beyond a single conversation.
+- **Short-term memory** — Memory scoped to the current task/conversation only, typically just the context window.
+- **Autonomous workflows** — Multi-step processes an agent runs without human intervention at each step, from goal to completion.
+
+**Frameworks**: **LangGraph** (graph-based agent orchestration), **CrewAI** (role-based multi-agent framework), **AutoGen** (Microsoft's multi-agent conversation framework), **OpenAI Agents SDK** (OpenAI's official agent-building toolkit), **PydanticAI** (Python agent framework built around Pydantic's type validation).
+
+---
+
+## 8. AI Orchestration
+
+- **LangGraph** — A framework for building agent/LLM workflows as explicit state graphs with nodes and edges, giving fine control over branching logic.
+- **LangChain** — A general-purpose framework providing building blocks (chains, retrievers, memory, tool integrations) for LLM applications.
+- **LlamaIndex** — A framework focused specifically on connecting LLMs to data (indexing, retrieval), often used alongside or instead of LangChain for RAG-heavy apps.
+- **Workflow graphs** — Representing an application's logic as nodes (steps) and edges (transitions), making complex branching logic visual and manageable.
+- **State management** — Tracking and updating the data that flows through a workflow as it progresses (what's been retrieved, decided, generated so far).
+- **Checkpointing** — Saving workflow state at intervals so a long-running process can resume from a saved point instead of restarting after a failure.
+- **Human-in-the-loop** — Inserting a manual approval/review step into an otherwise automated workflow, common for sensitive actions.
+- **Parallel execution** — Running independent steps of a workflow simultaneously instead of sequentially, to save time.
+- **Conditional routing** — Directing the workflow down different paths depending on intermediate results (e.g., if confidence is low, route to human review).
+
+---
+
+## 9. Tool Calling & MCP
+
+- **Function calling** — The model outputs a structured request to call a specific function with specific arguments, rather than plain text.
+- **Tool calling** — The broader term for giving models access to external capabilities (functions, APIs, search, code execution) beyond text generation.
+- **Structured outputs** — Forcing model responses into a predefined schema (e.g., strict JSON) so downstream code can parse them reliably.
+- **JSON schema** — A specification format describing exactly what fields/types a JSON object should contain — often used to constrain structured outputs.
+- **Model Context Protocol (MCP)** — An open standard (from Anthropic) that lets AI models connect to external tools and data sources through a consistent interface, rather than one-off custom integrations per tool.
+- **External APIs** — Third-party services (weather, payments, CRM) an agent can call to fetch data or take action.
+- **Database access** — Giving a model/agent controlled ability to query or write to a database.
+- **Search tools** — Giving a model the ability to query a search engine or internal search index for up-to-date information.
+- **Code execution** — Letting a model run code (e.g., Python) to perform calculations, data processing, or verification rather than just reasoning in text.
+
+---
+
+## 10. Data Processing
+
+- **PDF parsing** — Extracting text, tables, and structure from PDF files.
+- **OCR** — (see RAG section) — extracting text from scanned/image content.
+- **Image preprocessing** — Cleaning/transforming images (resizing, denoising, binarizing) before OCR or a vision model processes them.
+- **HTML parsing** — Extracting meaningful content from web pages while stripping navigation, ads, and boilerplate.
+- **DOCX/PPT extraction** — Pulling text, tables, and structure out of Word and PowerPoint files.
+- **Table extraction** — Specifically identifying and preserving tabular data (rows/columns) rather than flattening it into plain text.
+- **Text cleaning** — Removing noise (extra whitespace, broken encoding, headers/footers) before further processing.
+- **Metadata extraction** — Pulling structured attributes (author, date, title) out of a document automatically.
+- **Language detection** — Identifying what language a piece of text is in, to route it to the right processing pipeline.
+- **Chunk generation** — (see RAG section) — producing the final split pieces of text ready for embedding.
+
+**Libraries**: **PyMuPDF** (fast PDF text/image extraction), **Unstructured** (general-purpose document parsing across many file types), **Tesseract** (open-source OCR engine), **Apache Tika** (Java-based library that detects and extracts text/metadata from a huge range of file formats — relevant given your Java background).
+
+---
+
+## 11. LLM Providers
+
+- **OpenAI** — Provider of the GPT model family and the widely-used Chat Completions/Responses API.
+- **Azure OpenAI** — Microsoft's enterprise-hosted version of OpenAI models, with added enterprise compliance/security controls.
+- **Anthropic Claude** — Anthropic's model family, accessible via API, known for long context windows and an emphasis on safety.
+- **Google Gemini** — Google's model family, tightly integrated with Google Cloud and Workspace.
+- **Ollama** — A tool for running open-source LLMs locally on your own machine/server.
+- **Hugging Face Inference** — A hub and API for hosting/running thousands of open-source models.
+- **Mistral AI** — A provider known for efficient, strong open-weight models.
+- **Groq** — A hardware/inference provider known for extremely fast token generation speeds via custom chips.
+
+---
+
+## 12. Evaluation
+
+- **Precision** — Of everything the model flagged as positive, what fraction was actually correct.
+- **Recall** — Of everything that was actually positive, what fraction did the model catch.
+- **F1** — The harmonic mean of precision and recall, giving one balanced score.
+- **BLEU** — A metric (originally for translation) comparing n-gram overlap between generated and reference text.
+- **ROUGE** — Similar to BLEU but commonly used for summarization; measures overlap of words/phrases with a reference summary.
+- **BERTScore** — Uses embeddings (rather than exact word overlap) to measure semantic similarity between generated and reference text, catching paraphrases BLEU/ROUGE would miss.
+- **RAGAS** — A framework specifically for evaluating RAG pipelines (measuring retrieval and generation quality together).
+- **Faithfulness** — Whether the generated answer is actually supported by the retrieved context (vs. hallucinated).
+- **Context precision** — Whether the retrieved chunks that were actually relevant were ranked highly (retrieval quality metric).
+- **Hallucination detection** — Automated or human methods to catch when a model states something unsupported or false.
+- **Human evaluation** — Having people rate model outputs directly — slower and costlier than automated metrics but often the most reliable signal.
+
+---
+
+## 13. Guardrails & AI Safety
+
+- **Prompt injection** — An attack where malicious instructions are hidden in input data (a document, a webpage) to hijack the model's behavior.
+- **Jailbreak prevention** — Defending against attempts to trick a model into ignoring its safety instructions.
+- **PII masking** — Automatically detecting and redacting personally identifiable information (names, SSNs, emails) before it's processed or logged.
+- **Toxicity detection** — Automatically flagging offensive, hateful, or abusive content in inputs or outputs.
+- **Content moderation** — Broader systems that filter or flag disallowed content categories (violence, sexual content, etc.).
+- **Policy enforcement** — Ensuring model behavior stays within a defined set of business or safety rules.
+- **Output validation** — Checking that a model's response meets required constraints (format, length, allowed values) before it's used downstream.
+- **JSON validation** — Confirming a model's structured output actually parses as valid JSON.
+- **Schema validation** — Confirming structured output not only parses but matches an expected schema (correct fields, types).
+
+---
+
+## 14. AI Backend Development
+
+*(This is where your existing Java/Spring Boot experience directly transfers.)*
+
+- **FastAPI** — A modern Python web framework, very popular for AI backends due to async support and automatic OpenAPI docs — this is your main Python gap area.
+- **Flask** — An older, more minimal Python web framework; simpler than FastAPI but less built-in async/validation support.
+- **Spring Boot AI** — Spring AI is Spring's framework extension for integrating LLMs/vector stores into Java Spring applications — a natural bridge from your existing Spring Boot skills.
+- **REST APIs** — Standard HTTP-based API design you already know from your Java/Spring work, equally applicable to AI services.
+- **Async processing** — Handling requests without blocking a thread while waiting on slow operations (like an LLM call) — critical for AI apps since model calls are slow.
+- **Streaming responses** — Sending partial output back to the client as it's generated (token-by-token), rather than waiting for the full response — how ChatGPT-style "typing" effects work.
+- **WebSockets** — A persistent, bidirectional connection protocol, often used for real-time streaming chat interfaces.
+- **Authentication** — Verifying user/API identity, same concepts as in any backend system you've built.
+- **Rate limiting** — Capping how many requests a user/client can make in a given time — especially important for AI APIs since model calls are expensive.
+- **File upload** — Handling user-submitted files (PDFs, images) that feed into a RAG or processing pipeline.
+
+---
+
+## 15. AI Infrastructure
+
+- **Docker** — Packages an application and its dependencies into a portable container, so it runs the same everywhere.
+- **Kubernetes** — Orchestrates and scales many containers automatically across a cluster of machines.
+- **Redis** — An in-memory data store, commonly used for caching, session storage, and as a fast vector/semantic cache in AI apps — this is on your current upskilling list.
+- **PostgreSQL** — A relational database, often used alongside a vector database to store structured metadata (some versions also support vector extensions like pgvector).
+- **MongoDB** — A document-oriented NoSQL database, often used to store unstructured chat history or agent state.
+- **Kafka** — A distributed event-streaming platform for handling high-throughput, asynchronous data pipelines — you mentioned this is already in progress.
+- **RabbitMQ** — A message broker for asynchronous task queues, an alternative to Kafka for simpler use cases.
+- **Nginx** — A web server/reverse proxy commonly used to route traffic, load-balance, and terminate SSL in front of backend services.
+
+---
+
+## 16. Monitoring & Observability
+
+- **LangSmith** — LangChain's platform for tracing, debugging, and evaluating LLM application runs.
+- **LangFuse** — An open-source alternative to LangSmith for LLM observability and tracing.
+- **MLflow** — A broader ML lifecycle tool (experiment tracking, model registry) also used to log LLM app metrics.
+- **Prompt logs** — Recorded history of exact prompts sent and responses received, essential for debugging and auditing.
+- **Token usage** — Tracking how many tokens each request consumes, directly tied to cost.
+- **Latency** — How long a request takes end-to-end — critical for user experience in AI apps since model calls are inherently slower than typical API calls.
+- **Error tracking** — Capturing and alerting on failures (API errors, malformed outputs, timeouts).
+- **Cost monitoring** — Tracking spend across providers/models since LLM API costs can scale unpredictably with usage.
+- **Tracing** — Following a request's full path through a multi-step pipeline (retrieval → generation → tool calls) to diagnose where issues occur.
+
+---
+
+## 17. AI Deployment
+
+- **Docker / Kubernetes** — (see Infrastructure section) — the standard containerization/orchestration stack for deploying AI services.
+- **CI/CD** — Automated pipelines (build, test, deploy) — you already have Jenkins experience here, which transfers directly.
+- **Azure / AWS / GCP** — The three major cloud providers, each offering managed AI/ML services (Azure OpenAI, AWS Bedrock/SageMaker, Google Vertex AI) alongside general compute/storage.
+- **Model serving** — Running a trained model behind an API endpoint so applications can send requests and get predictions.
+- **Autoscaling** — Automatically adding/removing compute resources based on load, important for AI workloads with spiky traffic.
+
+---
+
+## 18. AI Application Design Patterns
+
+- **Chatbot** — Conversational interface for Q&A or task completion.
+- **RAG** — (see Section 5) — grounding responses in retrieved documents.
+- **AI Copilot** — An assistant embedded inside an existing tool/workflow (like an IDE or CRM) to help with in-context tasks.
+- **AI Search** — Semantic/natural-language search replacing or augmenting traditional keyword search.
+- **Multi-agent systems** — (see Section 7) — coordinated agents dividing labor on complex tasks.
+- **AI Workflow Automation** — Using AI to automate multi-step business processes (e.g., auto-triaging support tickets).
+- **AI Document Intelligence** — Extracting structured insights from unstructured documents (invoices, contracts).
+- **Recommendation systems** — Suggesting relevant items (products, content) based on user behavior/preferences, now often enhanced with LLM reasoning.
+- **Semantic Search** — Search based on meaning/similarity rather than exact keyword match.
+- **AI Code Review** — Using models to automatically review code for bugs, style, or security issues.
+- **AI Knowledge Base** — A searchable, AI-queryable repository of organizational knowledge (often RAG-powered).
+- **AI Assistants** — General-purpose or specialized agents that help users complete tasks conversationally.
+
+---
+
+## 19. Specialized AI Domains
+
+- **Computer Vision** — Understanding and processing images/video (object detection, classification, segmentation).
+- **Speech-to-Text** — Converting spoken audio into written text.
+- **Text-to-Speech** — Converting written text into natural-sounding spoken audio.
+- **OCR** — (see earlier) — text extraction from images.
+- **NLP (Natural Language Processing)** — The broader field of processing and understanding human language, which LLMs are now the dominant approach to.
+- **Time Series** — Modeling data that changes over time (stock prices, sensor readings) to forecast or detect anomalies.
+- **Recommendation Systems** — (see Section 18).
+- **Graph AI** — Machine learning on graph-structured data (social networks, knowledge graphs) — relevant to GraphRAG.
+- **Multimodal AI** — Models that process/generate across multiple input types at once (text, images, audio) rather than just text.
+- **AI for Robotics** — Applying AI (often reinforcement learning or vision) to control physical robots.
+
+---
+
+## 20. AI System Design
+
+*(This is the "senior engineer" layer — how you architect and defend design decisions, similar to system design interviews you may already be doing for backend roles.)*
+
+- **AI architecture** — The overall structure of how components (retrieval, model calls, agents, storage) fit together in a production system.
+- **RAG architecture** — Specific design decisions for a retrieval pipeline: chunking strategy, index choice, hybrid vs. dense-only retrieval, re-ranking, caching.
+- **Agent architecture** — How agent roles, memory, and tool access are structured for reliability and cost control.
+- **Vector database design** — Choosing index type, sharding strategy, and metadata schema based on data scale and query patterns.
+- **Prompt pipelines** — The full chain of prompt construction, injection of retrieved context, and post-processing.
+- **Cost optimization** — Techniques like model selection (smaller model where possible), caching, and prompt compression to control spend.
+- **Latency optimization** — Techniques like streaming, parallel tool calls, and smaller/faster models to reduce response time.
+- **Caching strategies** — Storing previous responses or embeddings to avoid redundant (expensive) model calls — this is where Redis often comes in.
+- **Scalability** — Designing the system to handle growing traffic/data without a full redesign.
+- **Fault tolerance** — Designing so that a failure in one component (a provider outage, a tool timeout) doesn't crash the whole system — includes retries, fallbacks, circuit breakers.
+- **Human-in-the-loop systems** — (see Section 8) — architecting for manual review/approval at key decision points.
+- **AI governance** — Organizational policies around model usage, data privacy, auditability, and compliance.
+
+---
+
+## Practical Learning Order (recap)
+
+1. Python for AI
+2. Machine Learning fundamentals
+3. Deep Learning and Transformers
+4. LLM internals
+5. Prompt Engineering
+6. Embeddings
+7. Vector Databases
+8. RAG
+9. LangChain/LlamaIndex
+10. AI Agents & LangGraph
+11. MCP & Tool Calling
+12. AI Evaluation
+13. Guardrails & Safety
+14. AI Backend APIs
+15. Deployment & Monitoring
+16. AI System Design
+
+**Where you already have an edge**: Sections 14, 15, and 17 (Backend Dev, Infrastructure, Deployment) overlap heavily with your existing Java/Spring Boot/CI-CD/cloud experience. The genuine net-new areas for you are Sections 1–13 (the ML/LLM-specific concepts) — which lines up with the Python-depth gap already flagged in your upskilling plan.

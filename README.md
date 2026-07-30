@@ -10,6 +10,10 @@ A full-stack, generic GenAI platform for **real-time anomaly detection**, **docu
 - Report generation and a training-run API with evaluation metrics.
 - Dependency-light, offline-first implementation that is easy to demo. External embeddings/LLMs are optional upgrades.
 
+## Current real-data behaviour
+
+The UI begins with no operational data. Uploading a supported file calls `POST /api/documents/upload`; the backend extracts text, splits it into overlapping chunks, creates token embeddings, and persists them in `data/vector_store.json`. Only then do the overview, analysis, training, report, and chat experiences become available. The chatbot calls `POST /api/ask` and returns structured answer, confidence, actions, and citations from the local vector index.
+
 ## Flow
 
 ```text
